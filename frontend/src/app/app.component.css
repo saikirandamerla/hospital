@@ -1,0 +1,4 @@
+/* Specific styles for app component can be added here */
+.app-container {
+  min-height: 100vh;
+}

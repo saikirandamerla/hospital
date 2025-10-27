@@ -1,0 +1,49 @@
+<div class="container">
+  <h1>Available Doctors</h1>
+
+  <div class="loading" *ngIf="loading">
+    <p>Loading doctors...</p>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="doctor-grid" *ngIf="!loading && doctors.length > 0">
+    <div class="doctor-card" *ngFor="let doctor of doctors">
+      <div class="doctor-header">
+        <div class="doctor-icon">👨‍⚕️</div>
+        <h3>Dr. {{ doctor.user.fullName }}</h3>
+      </div>
+      
+      <div class="doctor-info">
+        <p><strong>Specialization:</strong> {{ doctor.specialization || 'General' }}</p>
+        <p><strong>Qualification:</strong> {{ doctor.qualification || 'N/A' }}</p>
+        <p><strong>Experience:</strong> {{ doctor.experienceYears || 0 }} years</p>
+        <p><strong>Fee:</strong> {{ doctor.consultationFee || 'Contact for fee' }}</p>
+        <p><strong>Available:</strong> 
+          <span [class.available]="doctor.isAvailable" [class.unavailable]="!doctor.isAvailable">
+            {{ doctor.isAvailable ? 'Yes' : 'No' }}
+          </span>
+        </p>
+        <p *ngIf="doctor.availableDays"><strong>Days:</strong> {{ doctor.availableDays }}</p>
+        <p *ngIf="doctor.availableTimeStart"><strong>Time:</strong> 
+          {{ doctor.availableTimeStart }} - {{ doctor.availableTimeEnd }}
+        </p>
+      </div>
+
+      <div class="doctor-actions">
+        <button 
+          class="btn-primary" 
+          (click)="bookAppointment(doctor.id!)"
+          [disabled]="!doctor.isAvailable">
+          Book Appointment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-data" *ngIf="!loading && doctors.length === 0">
+    <p>No doctors available at the moment.</p>
+  </div>
+</div>

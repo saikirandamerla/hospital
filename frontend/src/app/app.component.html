@@ -1,0 +1,17 @@
+<div class="app-container">
+  <nav class="navbar" *ngIf="authService.isLoggedIn()">
+    <div class="nav-brand">
+      <h2>🏥 Health Booking</h2>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/doctors" routerLinkActive="active">Doctors</a>
+      <a routerLink="/appointments" routerLinkActive="active">Appointments</a>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+  
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

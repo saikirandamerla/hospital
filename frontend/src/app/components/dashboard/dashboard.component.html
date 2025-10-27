@@ -1,0 +1,34 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Welcome, {{ currentUser?.fullName }}!</h1>
+    <p class="subtitle">Role: {{ currentUser?.role }}</p>
+  </div>
+
+  <div class="dashboard-cards">
+    <div class="card" routerLink="/doctors">
+      <div class="card-icon">👨‍⚕️</div>
+      <h3>Browse Doctors</h3>
+      <p>Find and view available doctors</p>
+    </div>
+
+    <div class="card" routerLink="/appointments">
+      <div class="card-icon">📅</div>
+      <h3>My Appointments</h3>
+      <p>View and manage your appointments</p>
+    </div>
+
+    <div class="card" *ngIf="currentUser?.role === 'PATIENT'">
+      <div class="card-icon">🩺</div>
+      <h3>Book Appointment</h3>
+      <p>Schedule a new appointment</p>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-buttons">
+      <button class="btn-primary" routerLink="/doctors">Find Doctor</button>
+      <button class="btn-secondary" routerLink="/appointments">View Appointments</button>
+    </div>
+  </div>
+</div>

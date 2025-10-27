@@ -1,0 +1,69 @@
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.doctor-card {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-card:hover {
+  border-color: #667eea;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+}
+
+.doctor-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.doctor-icon {
+  font-size: 3rem;
+}
+
+.doctor-header h3 {
+  color: #667eea;
+  font-size: 1.3rem;
+}
+
+.doctor-info {
+  margin-bottom: 1.5rem;
+}
+
+.doctor-info p {
+  margin-bottom: 0.75rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.doctor-info strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.doctor-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.doctor-actions button {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .doctor-grid {
+    grid-template-columns: 1fr;
+  }
+}

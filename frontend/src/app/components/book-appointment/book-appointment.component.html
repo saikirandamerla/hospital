@@ -1,0 +1,56 @@
+<div class="container">
+  <h1>Book Appointment</h1>
+
+  <div class="doctor-summary" *ngIf="doctor">
+    <h3>👨‍⚕️ Dr. {{ doctor.user.fullName }}</h3>
+    <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+    <p><strong>Fee:</strong> {{ doctor.consultationFee || 'Contact for fee' }}</p>
+  </div>
+
+  <div class="appointment-form">
+    <form (ngSubmit)="onSubmit()" #appointmentForm="ngForm">
+      <div class="form-group">
+        <label for="appointmentDateTime">Select Date & Time</label>
+        <input 
+          type="datetime-local" 
+          id="appointmentDateTime" 
+          name="appointmentDateTime"
+          [(ngModel)]="appointment.appointmentDateTime" 
+          [min]="minDate"
+          required 
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="reasonForVisit">Reason for Visit</label>
+        <textarea 
+          id="reasonForVisit" 
+          name="reasonForVisit"
+          [(ngModel)]="appointment.reasonForVisit" 
+          required 
+          rows="4"
+          class="form-control"
+          placeholder="Describe your symptoms or reason for consultation"></textarea>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn-primary" 
+          [disabled]="!appointmentForm.valid || loading">
+          {{ loading ? 'Booking...' : 'Confirm Booking' }}
+        </button>
+        <button 
+          type="button" 
+          class="btn-secondary" 
+          (click)="router.navigate(['/doctors'])">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
